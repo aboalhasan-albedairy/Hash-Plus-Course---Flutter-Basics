@@ -1,3 +1,4 @@
+import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:project_1/pages/home_page.dart';
@@ -45,34 +46,28 @@ class _MainPageState extends State<MainPage> {
       ),
 
       body: Center(
-        child: CarouselSlider(
-          items: [
-            Image.asset("assets/Manga/1.png", height: 200),
-            Image.asset("assets/Manga/2.png", height: 200),
-            Image.asset("assets/Manga/3.png", height: 200),
-            Image.asset("assets/Manga/4.png", height: 200),
-            Image.asset("assets/Manga/5.png", height: 200),
-            Image.asset("assets/Manga/6.png", height: 200),
-            Image.asset("assets/Manga/7.png", height: 200),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            DefaultTextStyle(
+              style: const TextStyle(
+                color: Color(0xff4a3b36),
+                fontSize: 60.0,
+                fontWeight: .bold,
+              ),
+              child: AnimatedTextKit(
+                repeatForever: true,
+                animatedTexts: [
+                  RotateAnimatedText('نوفر'),
+                  RotateAnimatedText('مانجات'),
+                  RotateAnimatedText('بالعربية'),
+                ],
+                onTap: () {
+                  print("Tap Event");
+                },
+              ),
+            ),
           ],
-          options: CarouselOptions(
-            height: 500,
-            aspectRatio: 16 / 9,
-            pageSnapping: true,
-            padEnds: true,
-            viewportFraction: 0.8,
-            initialPage: 0,
-            enableInfiniteScroll: true,
-            reverse: false,
-            autoPlay: true,
-            autoPlayInterval: Duration(seconds: 3),
-            autoPlayAnimationDuration: Duration(milliseconds: 1500),
-            autoPlayCurve: Curves.fastOutSlowIn,
-            enlargeCenterPage: true,
-            enlargeFactor: 0.3,
-            onPageChanged: (index, reason) {},
-            scrollDirection: Axis.horizontal,
-          ),
         ),
       ),
     );
